@@ -1,0 +1,32 @@
+<%- include("partials/header.ejs") %>
+
+  <div class="container mt-5 ">
+    <form id="myForm" action="/update/<%= item.id%>" method="post">
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input type="text" name="title" class="form-control" id="title" aria-describedby="title"
+          value="<%= item.title%>">
+      </div>
+      <div class="mb-3">
+        <label for="price" class="form-label">Price</label>
+        <input type="number" name="price" step="0.01" class="form-control" id="price" value="<%= item.price %>">
+      </div>
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea name="description" class="form-control" id="description"><%= item.description%></textarea>
+      </div>
+      <div class="mb-3">
+        <label for="category" class="form-label">Category</label>
+        <input type="text" name="category" class="form-control" id="category" value="<%= item.category%>">
+      </div>
+      <div class="mb-3">
+        <label for="image" class="form-label">Image</label>
+        <input type="url" name="image" class="form-control" id="image" value="<%= item.image%>">
+      </div>
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+
+
+  </div>
+
+  <%- include("partials/footer.ejs") %>
